@@ -13,7 +13,8 @@ function run(args, allowFailure = false) {
     cwd: root,
     encoding: "utf8",
   });
-  const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
+  const raw = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
+  const output = raw.split(root + path.sep).join("").split(root).join("").replace(/\\/g, "/");
   if (output) lines.push(output);
   lines.push(`[exit code: ${result.status}]`, "");
   if (!allowFailure && result.status !== 0) {

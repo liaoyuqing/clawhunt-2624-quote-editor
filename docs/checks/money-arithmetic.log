@@ -6,7 +6,7 @@ $ node node_modules/eslint/bin/eslint.js src/pages src/components --max-warnings
 结果：页面与组件目录 0 个金额算术错误（exit 0）。
 
 $ node node_modules/eslint/bin/eslint.js -c eslint.config.fixture.js lint-fixtures --max-warnings=0
-E:\AI接单\Clawhunt\delivery\work\2624\clawhunt-2624-quote-editor\lint-fixtures\subtotal-add.tsx
+lint-fixtures/subtotal-add.tsx
   3:10  error  金额字段「subtotalCents」禁止在页面/组件内做算术运算（+）。金额应由接口计算，前端只调用 formatCents() 格式化。  quote/no-money-arithmetic
 
 ✖ 1 problem (1 error, 0 warnings)
