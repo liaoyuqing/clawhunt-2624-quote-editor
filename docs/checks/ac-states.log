@@ -1,0 +1,7 @@
+# AC4 四种状态截图（Chromium headless，1600x1200）
+# 用相对路径构建后以 file:// 打开 dist/index.html，页面数据来自本地 mock，无外网请求。
+
+AC4 | state=drafting | 期望状态=草稿 | 期望水印=草稿·未审批 | 文件=docs/screenshots/quote-drafting.png | 尺寸=1600x1200
+AC4 | state=pending_review | 期望状态=待复核 | 期望水印=草稿·未审批 | 文件=docs/screenshots/quote-pending-review.png | 尺寸=1600x1200
+AC4 | state=approved | 期望状态=已审批 | 期望水印=无 | 文件=docs/screenshots/quote-approved.png | 尺寸=1600x1200
+AC4 | state=rejected | 期望状态=已驳回 | 期望水印=草稿·未审批 | 文件=docs/screenshots/quote-rejected.png | 尺寸=1600x1200

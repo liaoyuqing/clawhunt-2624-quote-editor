@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.local
+*.tsbuildinfo
+*.log
+!docs/checks/*.log
+.env
+.env.*
+!.env.example
