@@ -1,5 +1,6 @@
 import { Tag } from "tdesign-react";
 import type { Quote } from "../types";
+import { sanitizePreviewHtml } from "../utils/preview";
 
 export function DocPreview({ quote }: { quote: Quote }) {
   const showWatermark = quote.status !== "approved";
@@ -22,7 +23,7 @@ export function DocPreview({ quote }: { quote: Quote }) {
             草稿·未审批
           </div>
         ) : null}
-        <div className="preview-doc" dangerouslySetInnerHTML={{ __html: quote.preview.html }} />
+        <div className="preview-doc" dangerouslySetInnerHTML={{ __html: sanitizePreviewHtml(quote.preview.html) }} />
       </div>
     </section>
   );

@@ -81,7 +81,7 @@ src/
   components/      报价表、状态栏、AI 假设面板、文档预览
   mocks/           内存 mock 接口、金额计算、预览模板、示例数据
   pages/           报价单编辑页
-  utils/           金额格式化、状态文案
+  utils/           金额格式化、状态文案、预览 HTML 白名单清洗
   test/            Vitest setup
 eslint-rules/      自定义金额只读规则
 lint-fixtures/     故意违规的反向对照样例
@@ -95,5 +95,5 @@ docs/screenshots/  四状态截图
 - 接口为内存实现（`src/mocks/quoteServer.ts`），刷新页面回到示例数据；没有后端、数据库与鉴权
 - 金额计算模拟：`小计 = 单价 × 数量 × 租期`，租期 ≥ 12 个月享 95 折，税额 6%；仅用于演示「前端不算金额」
 - 数量、租期、起租日期变更后 260ms 防抖调用重算接口，期间显示「重新计算中」；金额以下一次接口返回为准
-- 预览为模板函数拼接 HTML（`src/mocks/previewTemplate.ts`），生产环境应改为服务端模板/PDF 渲染
+- 预览为模板函数拼接 HTML（`src/mocks/previewTemplate.ts`），渲染前经 `src/utils/preview.ts` 白名单清洗（标签白名单 + 去属性，script/iframe/svg/on* 一律剔除），测试覆盖 script/onerror 注入；生产环境仍建议服务端模板/PDF 渲染
 - 未实现：审批流、权限、批量导入、导出 PDF、并发编辑冲突处理
