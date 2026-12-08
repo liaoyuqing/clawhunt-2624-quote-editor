@@ -28,7 +28,13 @@ describe("报价单页面 · 金额只读与格式化", () => {
 
     const totalCell = screen.getByTestId("cell-total-item-1");
     expect(totalCell.querySelector("input")).toBeNull();
-    expect(screen.getAllByText("程序计算").length).toBeGreaterThanOrEqual(1);
+
+    // 单价、小计、折扣、税额、合计五列表头都必须挂「程序计算」标签
+    const tags = screen.getAllByTestId("computed-tag");
+    expect(tags).toHaveLength(5);
+    for (const tag of tags) {
+      expect(tag).toHaveTextContent("程序计算");
+    }
   });
 
   it("修改数量后显示「重新计算中」，金额以接口返回为准", async () => {
@@ -39,12 +45,16 @@ describe("报价单页面 · 金额只读与格式化", () => {
     fireEvent.change(quantity, { target: { value: "6" } });
 
     expect(await screen.findByTestId("recalc-indicator")).toHaveTextContent("重新计算中");
+    // 重算期间「程序计算」标签仍挂在五列表头，指示器只是并列出现
+    expect(screen.getAllByTestId("computed-tag")).toHaveLength(5);
+    expect(screen.queryByTestId("recalc-indicator")).toBeInTheDocument();
     await waitFor(
       () => {
         expect(screen.queryByTestId("recalc-indicator")).not.toBeInTheDocument();
       },
       { timeout: 5000 },
     );
+    expect(screen.getAllByTestId("computed-tag")).toHaveLength(5);
     expect(screen.getByTestId("cell-total-item-1")).toHaveTextContent("275,515.20");
     expect(screen.getByTestId("total-grand")).toHaveTextContent("447,150.40");
   });

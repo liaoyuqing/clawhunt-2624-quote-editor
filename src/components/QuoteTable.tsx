@@ -12,7 +12,16 @@ interface QuoteTableProps {
 }
 
 function computedHeader(label: string) {
-  return <span className="computed-header">{label}</span>;
+  return (
+    <span className="computed-header">
+      <span className="computed-header__label">{label}</span>
+      <span className="computed-header__tag" data-testid="computed-tag">
+        <Tag size="small" variant="light" theme="primary">
+          程序计算
+        </Tag>
+      </span>
+    </span>
+  );
 }
 
 function moneyCell(value: number, testId: string) {
@@ -170,14 +179,13 @@ export function QuoteTable({ items, totals, editable, recalculating, onChange }:
           <p className="panel-sub">产品名称、计价单位、数量、租期与起租日期可编辑；金额列只读，由接口计算。</p>
         </div>
         <div className="panel-head-right">
-          {recalculating ? (
+          {recalculating && (
             <span className="recalc-indicator" data-testid="recalc-indicator">
               <span className="recalc-dot" />
               重新计算中
             </span>
-          ) : (
-            <span className="calc-note"><Tag size="small" variant="light" theme="primary">程序计算</Tag> 金额以「分」从接口取得，前端仅格式化</span>
           )}
+          <span className="calc-note">金额以「分」从接口取得，前端仅格式化；五列均带「程序计算」标签。</span>
         </div>
       </header>
       <Table

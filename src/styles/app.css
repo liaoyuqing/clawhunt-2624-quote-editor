@@ -243,6 +243,9 @@ a {
 .panel-head-right {
   flex-shrink: 0;
   padding-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .calc-note {
@@ -294,9 +297,17 @@ a {
 
 .computed-header {
   display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
   white-space: nowrap;
+  line-height: 1.25;
+}
+
+.computed-header__tag {
+  display: inline-flex;
+  transform: scale(0.9);
+  transform-origin: right center;
 }
 
 .cell-input {
